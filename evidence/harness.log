@@ -1,0 +1,52 @@
+case=domain-without-permissioned-dex result=False expected=False status=PASS
+case=domain-with-permissioned-dex result=True expected=True status=PASS
+case=no-domain-no-amendment result=True expected=True status=PASS
+case=mask-permissioned result=tfOfferCreateMask expected=tfOfferCreateMask status=PASS
+case=mask-pre-permissioned result=tfOfferCreateMask|tfHybrid expected=tfOfferCreateMask|tfHybrid status=PASS
+case=preflight-valid result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=hybrid-no-domain result=temINVALID_FLAG expected=temINVALID_FLAG status=PASS
+case=hybrid-with-domain result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=ioc-and-fok result=temINVALID_FLAG expected=temINVALID_FLAG status=PASS
+case=expiration-zero result=temBAD_EXPIRATION expected=temBAD_EXPIRATION status=PASS
+case=cancel-seq-zero result=temBAD_SEQUENCE expected=temBAD_SEQUENCE status=PASS
+case=illegal-amount result=temBAD_AMOUNT expected=temBAD_AMOUNT status=PASS
+case=xrp-for-xrp result=temBAD_OFFER expected=temBAD_OFFER status=PASS
+case=zero-pays result=temBAD_OFFER expected=temBAD_OFFER status=PASS
+case=negative-gets result=temBAD_OFFER expected=temBAD_OFFER status=PASS
+case=redundant-iou result=temREDUNDANT expected=temREDUNDANT status=PASS
+case=bad-currency result=temBAD_CURRENCY expected=temBAD_CURRENCY status=PASS
+case=bad-issuer result=temBAD_ISSUER expected=temBAD_ISSUER status=PASS
+case=preclaim-ok result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=preclaim-no-creator result=terNO_ACCOUNT expected=terNO_ACCOUNT status=PASS
+case=preclaim-frozen result=tecFROZEN expected=tecFROZEN status=PASS
+case=preclaim-unfunded result=tecUNFUNDED_OFFER expected=tecUNFUNDED_OFFER status=PASS
+case=preclaim-partially-funded-ok result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=cancel-seq-future result=temBAD_SEQUENCE expected=temBAD_SEQUENCE status=PASS
+case=cancel-seq-past-ok result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=expired-post-depositpreauth result=tecEXPIRED expected=tecEXPIRED status=PASS
+case=expired-pre-depositpreauth result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=domain-not-member result=tecNO_PERMISSION expected=tecNO_PERMISSION status=PASS
+case=accept-ok result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=accept-no-issuer result=tecNO_ISSUER expected=tecNO_ISSUER status=PASS
+case=accept-no-issuer-retry result=terNO_ACCOUNT expected=terNO_ACCOUNT status=PASS
+case=accept-own-issuance result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=accept-no-line-require-auth result=tecNO_LINE expected=tecNO_LINE status=PASS
+case=accept-unauthorized result=tecNO_AUTH expected=tecNO_AUTH status=PASS
+case=accept-no-line-no-require-auth result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=accept-deep-frozen result=tecFROZEN expected=tecFROZEN status=PASS
+case=fok-uncrossed-post-fix1578 result=('tecKILLED', False) expected=('tecKILLED', False) status=PASS
+case=fok-uncrossed-pre-fix1578 result=('tesSUCCESS', False) expected=('tesSUCCESS', False) status=PASS
+case=ioc-uncrossed-killed result=('tecKILLED', False) expected=('tecKILLED', False) status=PASS
+case=ioc-crossed-ok result=('tesSUCCESS', True) expected=('tesSUCCESS', True) status=PASS
+case=ioc-uncrossed-pre-amendment result=('tesSUCCESS', True) expected=('tesSUCCESS', True) status=PASS
+case=plain-offer-placed result=('tesSUCCESS', True) expected=('tesSUCCESS', True) status=PASS
+case=reserve-short-uncrossed result=tecINSUF_RESERVE_OFFER expected=tecINSUF_RESERVE_OFFER status=PASS
+case=reserve-short-crossed-allowed result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=reserve-ok result=tesSUCCESS expected=tesSUCCESS status=PASS
+manifest_entries=5
+case=shrunk-manifest missing=['report.md'] entries=4 result=ABORT before-regeneration
+case=shrunk-manifest result=True expected=True status=PASS
+case=manifest-tamper recorded=8e2815abdb937ee2f3e56febb52ae80ce6c9991052f8e98e768363b3cfdd8a9b actual=abb3590af0a8aa8e2a87f2b073fe7d88fc3be64950167e36d10f8c666be94bbc result=ABORT before-regeneration
+case=manifest-tamper result=True expected=True status=PASS
+cases=47 passed=47
+harness=PASS
